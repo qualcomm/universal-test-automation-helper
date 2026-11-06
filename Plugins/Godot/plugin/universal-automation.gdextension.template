@@ -1,0 +1,24 @@
+; Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+; SPDX-License-Identifier: BSD-3-Clause-Clear
+
+; We use a template file because each platform requires the file to be
+; located in a different path.
+; - Windows: Requires the gdextension file in the addon folder.
+; - Android: Requires de gdextension file in the addon folder inside the AAR.
+;            For Android the gdextension file is added to the resources folder of the project.
+
+[configuration]
+entry_symbol = "universal_automation_library_init"
+compatibility_minimum = "4.4"
+reloadable = true
+android_aar_plugin = true
+
+[libraries]
+windows.debug.x86_64 = "res://addons/universal-automation/.bin/windows/Debug/x86_64/UniversalAutomationPlugin.dll"
+windows.release.x86_64 = "res://addons/universal-automation/.bin/windows/Release/x86_64/UniversalAutomationPlugin.dll"
+
+linux.debug.x86_64 = "res://addons/universal-automation/.bin/linux/Debug/x86_64/libUniversalAutomationPlugin.so"
+linux.release.x86_64 = "res://addons/universal-automation/.bin/linux/Release/x86_64/libUniversalAutomationPlugin.so"
+
+android.debug.arm64 = "res://lib/arm64-v8a/libUniversalAutomationPlugin.so", "res://lib/arm64-v8a/libAutomationCoreWrapper.so", "res://lib/arm64-v8a/libAutomationCoreLibrary.so"
+android.release.arm64 = "res://lib/arm64-v8a/libUniversalAutomationPlugin.so", "res://lib/arm64-v8a/libAutomationCoreWrapper.so", "res://lib/arm64-v8a/libAutomationCoreLibrary.so"

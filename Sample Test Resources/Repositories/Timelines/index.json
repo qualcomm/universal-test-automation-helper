@@ -1,0 +1,16 @@
+{
+    "formatVersion": 2,
+    "version": {
+        "major": 0,
+        "minor": 2,
+        "fix": 0,
+        "revision": 0
+    },
+    "timelines": [
+        {
+            "name": "Automation Sample",
+            "description": "Showcases basic automation commands from the Automation sample.",
+            "filename": "TestTimeline_AutomationSample.json"
+        }
+    ]
+}

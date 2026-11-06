@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+ Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+ SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<AutomationConfig>
+    <!-- Application Bundle Names -->
+    <AppBundles>
+        <Unity>
+            <Package>com.qualcomm.qti.automation.sample.unity</Package>
+            <Activity>com.unity3d.player</Activity>
+        </Unity>
+        <Unreal>
+            <Package>com.qualcomm.qti.automation.sample.unreal</Package>
+            <Activity>com.epicgames.unreal</Activity>
+        </Unreal>
+        <Godot>
+            <Package>com.qualcomm.qti.automation.sample.godot</Package>
+            <Activity>com.godot.game.GodotApp</Activity>
+        </Godot>
+        <Jetpack>
+            <Package>com.qualcomm.qti.automation.sample.jetpack</Package>
+            <Activity>.MainActivity</Activity>
+        </Jetpack>
+    </AppBundles>
+
+    <!-- Home Before Launch Configuration -->
+    <!-- On XR devices, sending KEYCODE_HOME before am-start clears any foreground immersive app from the task stack -->
+    <HomeBeforeLaunch>
+        <Enabled>true</Enabled>
+        <SleepAfterHome>2.0</SleepAfterHome> <!-- Time to sleep in seconds after sending KEYCODE_HOME press -->
+    </HomeBeforeLaunch>
+    
+    <!-- Grant Permissions Configuration -->
+    <GrantPermissions>
+        <AutoGrant>true</AutoGrant>
+    </GrantPermissions>
+    
+    <!-- Paths Configuration in device-->
+    <Paths>
+        <AutomationRootPath>/sdcard/Automation/AutomationSample</AutomationRootPath>
+        <Dictionaries>Repositories/Dictionaries</Dictionaries>
+        <Timelines>Repositories/Timelines</Timelines>
+        <Output>Output</Output>
+    </Paths>
+    
+    <!-- Local Relative Paths (relative to Sample Test Resources directory) -->
+    <LocalPaths>
+        <Dictionaries>Repositories/Dictionaries</Dictionaries>
+        <Timelines>Repositories/Timelines</Timelines>
+        <Output>Output</Output>
+    </LocalPaths>
+</AutomationConfig>

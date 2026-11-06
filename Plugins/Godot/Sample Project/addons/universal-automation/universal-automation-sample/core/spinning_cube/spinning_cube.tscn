@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbx5qwr34oufq"]
+
+[ext_resource type="Script" uid="uid://d1jof3dx4sr3j" path="res://addons/universal-automation/universal-automation-sample/core/spinning_cube/spinning_cube.gd" id="1_pdbci"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_7dm0k"]
+
+[node name="SpinningCubeMesh" type="MeshInstance3D"]
+transform = Transform3D(3, 0, 0, 0, 2.12132, -2.12132, 0, 2.12132, 2.12132, 0, 0, 0)
+mesh = SubResource("BoxMesh_7dm0k")
+script = ExtResource("1_pdbci")

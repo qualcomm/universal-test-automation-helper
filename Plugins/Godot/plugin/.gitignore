@@ -1,0 +1,14 @@
+# Directories generated during the build process
+build/
+*.pdb
+
+# Gradle-related files and directories
+.gradle/
+
+# Exclude the AutomationCoreLibrary from version control as it's a third-party dependency
+# and is expected to be managed separately.
+thirdparty/AutomationCoreLibrary/
+
+src/**/*.gdextension
+
+platforms/android/.cxx

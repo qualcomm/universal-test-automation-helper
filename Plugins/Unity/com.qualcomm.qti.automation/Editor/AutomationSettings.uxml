@@ -1,0 +1,38 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Packages/com.qualcomm.qti.automation/Editor/AutomationSettings.uss?fileID=7433441132597879392&amp;guid=3118d42669b6cbf46839eb326bab20df&amp;type=3#AutomationSettings" />
+    <ui:VisualElement name="main-container" class="main-container">
+        <ui:Label text="Automation: General Settings" display-tooltip-when-elided="true" name="title" class="title" style="font-size: 19px; -unity-font-style: bold; padding-bottom: 20px;" />
+        <ui:Label text="General" display-tooltip-when-elided="true" name="subtitle-general" class="subtitle" />
+        <ui:VisualElement name="section-General" class="section">
+            <ui:TextField picking-mode="Ignore" label="Application Identifier" value="filler text" name="ApplicationId" tooltip="Identifier of the application as it appears in the test resources. Used for compatibility checks." />
+        </ui:VisualElement>
+        <ui:Label text="File system" display-tooltip-when-elided="true" name="subtitle-filesystem" class="subtitle" />
+        <ui:VisualElement name="section-AndroidPaths" class="section">
+            <ui:Foldout text="Android Paths" name="foldout-AndroidPaths">
+                <ui:GroupBox name="android-property-list" class="property-list">
+                    <ui:Toggle name="UserDocumentDirAsRootForWindows" label="Use user Documents directory as root for Windows" tooltip="If enabled, uses the user Documents directory as the root for automation paths, on Windows." class="unity-base-field__aligned" />
+                    <ui:TextField picking-mode="Ignore" label="Root folder" value="filler text" name="RootRelativePath" tooltip="Path to root Automation folder from &apos;sdcard&apos;. Default is &apos;Automation/YourAppName&apos;." />
+                    <ui:TextField picking-mode="Ignore" label="Dictionary Repository" value="filler text" name="DictionaryRepositoryRelativePath" tooltip="Path to Dictionary folder from Automation root. Default is &apos;Repositories/Dictionaries&apos;." />
+                    <ui:TextField picking-mode="Ignore" label="Timeline Repository" value="filler text" name="TimelineRepositoryRelativePath" tooltip="Path to Timeline folder from Automation root. Default is &apos;Repositories/Timelines&apos;." />
+                    <ui:TextField picking-mode="Ignore" label="Output" value="filler text" name="TestOutputRelativePath" tooltip="Path to Report &amp; Output folder from Automation root. Default is &apos;Output/Unity&apos;." />
+                    <ui:Button text="Restore Defaults" name="RestoreDefaults" />
+                </ui:GroupBox>
+            </ui:Foldout>
+        </ui:VisualElement>
+        <ui:Label text="Reporting" display-tooltip-when-elided="true" name="subtitle-reporting" class="subtitle" />
+        <ui:VisualElement name="section-Reporting" class="section">
+            <ui:Toggle name="EnableReporting" label="Enable reporting" tooltip="Generate reports in the Report &amp; Output folder when launching test automation." class="unity-base-field__aligned" />
+            <ui:Toggle name="SaveReportFileOnStep" label="Save report file on write" tooltip="Save report to disk each time a step is performed; avoids losing data in case of a crash. Otherwise, report is saved to disk after execution." class="unity-base-field__aligned" />
+            <ui:DropdownField name="ReportFormatCulture" label="Report format culture" tooltip="Culture used to format reports. Affects fields such as Date &amp; Time." class="unity-base-field__aligned" />
+            <ui:Toggle name="UseSemicolonSeparator" label="Use semicolon separator" tooltip="If enabled, uses semicolon separator (;) instead of comma separator (,) to separate values in report .csv file." class="unity-base-field__aligned" />
+        </ui:VisualElement>
+        <ui:Label text="Miscellaneous" display-tooltip-when-elided="true" name="subtitle-miscellaneous" class="subtitle" />
+        <ui:VisualElement name="section-Miscellaneous" class="section">
+            <ui:Toggle name="ExitWhenFinished" label="Exit when finished" tooltip="Close the application automatically when the timeline has finished playing." />
+        </ui:VisualElement>
+        <ui:Label text="Logging" display-tooltip-when-elided="true" name="subtitle-logging" class="subtitle" />
+        <ui:VisualElement name="section-Logging" class="section">
+            <ui:EnumField name="MinLogVerbosityLevel" label="Verbosity Level" tooltip="Controls the lowest level of log messages to be recorded." class="unity-base-field__aligned" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

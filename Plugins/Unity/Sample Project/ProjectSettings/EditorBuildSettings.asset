@@ -1,0 +1,14 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1045 &1
+EditorBuildSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Scenes:
+  - enabled: 0
+    path: Assets/Samples/Universal Automation Tools/1.0.0-prev1/Simple Automation/Scenes/AutomationSample.unity
+    guid: eb9a645273042cd47bfa8cf3ae55eaa8
+  m_configObjects:
+    com.unity.input.settings: {fileID: 11400000, guid: 701411473db7fb14daca53cb2433bf1d, type: 2}
+    com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
+  m_UseUCBPForAssetBundles: 0

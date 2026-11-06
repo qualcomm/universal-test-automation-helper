@@ -1,0 +1,24 @@
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+# clang-format-ignore file for AutomationCoreLibrary.
+# clang-format (>= 13) automatically discovers this file by walking up ancestor
+# directories from each formatted file. Since this file lives at the
+# AutomationCoreLibrary/ root (an ancestor of src/main/cpp/), clang-format
+# picks it up natively for both manual CLI invocations and the Gradle
+# clangFormatCheck task -- no custom parsing logic needed anywhere.
+#
+# Patterns are glob-style, relative to this file's directory (one per line,
+# '#' starts a comment, same syntax family as .gitignore).
+#
+# Exclude the vendored nlohmann/json single-header library — third-party,
+# unmodified upstream code that should never be reformatted.
+src/main/cpp/private/headers/nlohmann/*
+
+# Exclude the public C API bridge files — these implement the C ABI surface
+# (ACL_ prefixed names) and are intentionally exempt from the project's
+# internal C++ naming/formatting conventions.
+src/main/cpp/private/automation_core_library.cpp
+src/main/cpp/public/automation_core_library.h
+src/main/cpp/public/version.h

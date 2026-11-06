@@ -1,0 +1,24 @@
+{
+  "FileVersion": 1,
+  "Version": 1,
+  "VersionName": "0.3.2",
+  "FriendlyName": "UniversalAutomation",
+  "Description": "Unreal Engine plugin for universal test automation helper framework, powered by a cross-platform and cross-engine native C++ library",
+  "Category": "Other",
+  "CreatedBy": "Qualcomm Technologies, Inc",
+  "CreatedByURL": "",
+  "DocsURL": "",
+  "MarketplaceURL": "",
+  "SupportURL": "",
+  "CanContainContent": true,
+  "IsBetaVersion": true,
+  "IsExperimentalVersion": true,
+  "Installed": true,
+  "Modules": [
+    {
+      "Name": "UniversalAutomation",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

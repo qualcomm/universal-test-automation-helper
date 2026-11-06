@@ -1,0 +1,40 @@
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+
+package com.qualcomm.qti.automation.broadcastreceiver;
+
+import android.content.Context;
+
+import androidx.startup.Initializer;
+
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * AndroidX App Startup hook that registers JsonIntentReceiver automatically at app launch, so
+ * integrating apps do not need to instantiate it manually in their Application class.
+ * @see JsonIntentReceiver
+ */
+public class JsonIntentReceiverInitializer implements Initializer<JsonIntentReceiver> {
+
+    /**
+     * Instantiates and registers the JSON broadcast receiver for this app.
+     * @param context    Application context supplied by the App Startup framework.
+     * @return The newly registered receiver instance.
+     */
+    @Override
+    public JsonIntentReceiver create(Context context) {
+        return new JsonIntentReceiver(context);
+    }
+
+    /**
+     * Declares startup dependencies for this initializer.
+     * @return Empty list; this initializer has no dependencies on other initializers.
+     */
+    @Override
+    public List<Class<? extends Initializer<?>>> dependencies() {
+        return Collections.emptyList();
+    }
+}

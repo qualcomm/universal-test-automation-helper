@@ -1,0 +1,10 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+**/*.apk
+**/*.apk.idsig
+**/addons/godot-git-plugin/
+
+# Universal Automation addon build output
+addons/universal-automation/.bin/
+addons/universal-automation/*.gdextension*

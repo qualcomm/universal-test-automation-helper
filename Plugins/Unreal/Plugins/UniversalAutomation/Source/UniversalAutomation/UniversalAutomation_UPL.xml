@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+ * SPDX-License-Identifier: BSD-3-Clause-Clear
+ */
+-->
+<root xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- optional files or directories to copy to Intermediate/Android/APK -->
+    <resourceCopies>
+        <log text="Copying AutomationCoreLibrary"/>
+        <copyFile src="$S(PluginDir)/ThirdParty/android/AutomationCoreLibrary-release.aar"
+                  dst="$S(BuildDir)/libs/AutomationCoreLibrary.aar" />
+    </resourceCopies>
+    <!-- Prevent R8 from removing AppInitializer class on minify -->
+    <proguardAdditions>
+-keep class androidx.startup.AppInitializer
+-keepnames class * extends androidx.startup.Initializer
+-keep class * extends androidx.startup.Initializer {
+    &lt;init&gt;();
+}
+    </proguardAdditions>
+    <buildGradleAdditions>
+        <insert>
+repositories {
+    flatDir{
+        </insert>
+        <insertValue value="dirs '$S(BuildDir)/libs/'"/>
+        <insertNewline/>
+        <insert>
+    }
+}
+dependencies {
+    implementation (name:'AutomationCoreLibrary',ext:'aar')
+    implementation("androidx.startup:startup-runtime:1.1.1")
+}
+        </insert>
+    </buildGradleAdditions>
+</root>

@@ -1,0 +1,123 @@
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+# clang-tidy configuration for AutomationCoreLibrary.
+# Complements .clang-format (formatting) with static-analysis and naming-convention
+# checks that enforce docs/code-guidelines/cpp.md (Google C++ Style naming), including:
+#   - PascalCase types/functions (snake_case namespaces), snake_case locals/params,
+#     snake_case_ (trailing underscore) private members, kPascalCase constants/enum values.
+#   - No C-style casts, no NULL (prefer nullptr); overrides marked with `override`.
+#   - No `using namespace` in headers.
+#   - Also runs broader bug-prone, modernize, performance, and readability checks.
+#
+# NOTE: The public C ABI under src/main/cpp/public/ (AutomationCoreLibrary.h, Version.h)
+# intentionally keeps its own pre-existing PascalCase/ACL_ naming convention (see the
+# "Public API exception" in docs/code-guidelines/cpp.md) and is excluded from naming
+# checks via HeaderFilterRegex below, which only matches headers under .../private/.
+#
+# Usage:
+#   clang-tidy --config-file=.clang-tidy <files...> -- -std=c++17 -I<public> -I<private>
+#
+Checks: >
+  -*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  cppcoreguidelines-avoid-goto,
+  cppcoreguidelines-init-variables,
+  cppcoreguidelines-narrowing-conversions,
+  cppcoreguidelines-pro-type-const-cast,
+  cppcoreguidelines-pro-type-cstyle-cast,
+  cppcoreguidelines-slicing,
+  modernize-use-nullptr,
+  modernize-use-override,
+  modernize-use-equals-default,
+  modernize-use-equals-delete,
+  performance-*,
+  -performance-avoid-endl,
+  readability-braces-around-statements,
+  readability-else-after-return,
+  readability-redundant-member-init,
+  readability-simplify-boolean-expr,
+  readability-static-accessed-through-instance,
+  readability-identifier-naming,
+  google-build-namespaces,
+  google-explicit-constructor,
+
+WarningsAsErrors: '*'
+HeaderFilterRegex: '^((?!nlohmann).)*AutomationCoreLibrary.*private.*'
+FormatStyle: file
+
+CheckOptions:
+  # --- Types: PascalCase (classes, structs, enums, type aliases) ---
+  - key: readability-identifier-naming.ClassCase
+    value: CamelCase
+  - key: readability-identifier-naming.StructCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumCase
+    value: CamelCase
+  - key: readability-identifier-naming.TypeAliasCase
+    value: CamelCase
+
+  # --- Functions/methods: PascalCase ---
+  - key: readability-identifier-naming.FunctionCase
+    value: CamelCase
+  - key: readability-identifier-naming.MethodCase
+    value: CamelCase
+
+  # --- Local variables: snake_case, no prefix/suffix ---
+  - key: readability-identifier-naming.LocalVariableCase
+    value: lower_case
+
+  # --- Parameters: snake_case, no prefix/suffix ---
+  - key: readability-identifier-naming.ParameterCase
+    value: lower_case
+
+  # --- Private member variables: snake_case with trailing underscore ---
+  - key: readability-identifier-naming.PrivateMemberCase
+    value: lower_case
+  - key: readability-identifier-naming.PrivateMemberSuffix
+    value: _
+
+  # --- Public/protected members inside plain data structs: snake_case, no suffix ---
+  - key: readability-identifier-naming.PublicMemberCase
+    value: lower_case
+  - key: readability-identifier-naming.ProtectedMemberCase
+    value: lower_case
+  - key: readability-identifier-naming.ProtectedMemberSuffix
+    value: _
+
+  # --- Constants (namespace-scope, static class members) and enum values: kPascalCase ---
+  - key: readability-identifier-naming.EnumConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.EnumConstantPrefix
+    value: k
+  - key: readability-identifier-naming.GlobalConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.GlobalConstantPrefix
+    value: k
+  - key: readability-identifier-naming.StaticConstantCase
+    value: CamelCase
+  - key: readability-identifier-naming.StaticConstantPrefix
+    value: k
+  - key: readability-identifier-naming.ConstexprVariableCase
+    value: CamelCase
+  - key: readability-identifier-naming.ConstexprVariablePrefix
+    value: k
+
+  # --- Macros: UPPER_CASE ---
+  - key: readability-identifier-naming.MacroDefinitionCase
+    value: UPPER_CASE
+
+  # --- Local constants: snake_case (k prefix is optional per Google style; this project enforces snake_case) ---
+  - key: readability-identifier-naming.LocalConstantCase
+    value: lower_case
+
+  # --- Namespaces: snake_case (matches this module's qualcomm::automation_core_library convention) ---
+  - key: readability-identifier-naming.NamespaceCase
+    value: lower_case
+
+  # --- ADL customization points: allow snake_case names required by third-party libraries ---
+  # nlohmann::json requires free functions named exactly from_json/to_json in the type's namespace.
+  - key: readability-identifier-naming.FunctionIgnoredRegexp
+    value: "from_json|to_json"

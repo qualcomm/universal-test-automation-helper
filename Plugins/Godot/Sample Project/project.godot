@@ -1,0 +1,50 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[addons]
+
+universal-automation/application_identifier="com.qualcomm.qti.automation.sample.godot"
+universal-automation/root_folder="Automation/AutomationSample"
+universal-automation/dictionary_repository="Repositories/Dictionaries"
+universal-automation/timeline_repository="Repositories/Timelines"
+universal-automation/output_folder="Output/Godot"
+universal-automation/use_user_document_directory_as_root_for_windows=true
+universal-automation/enable_reporting=true
+universal-automation/report_format_culture="en-US"
+universal-automation/use_semicolon_separator=false
+universal-automation/exit_when_finished=true
+universal-automation/verbosity_level=2
+universal-automation/poll_timeline_status=true
+
+[application]
+
+config/name="Universal Automation Sample"
+config/version="0.3.2"
+run/main_scene="uid://b0eed8sydvai7"
+config/features=PackedStringArray("4.4", "Mobile")
+config/icon="res://addons/universal-automation/universal-automation-sample/core/images/icon.svg"
+
+[autoload]
+
+UA_Manager="*res://addons/universal-automation/core/wrapper/universal_automation_manager.gd"
+UA_StringUtils="*res://addons/universal-automation/core/utils/string_utils.gd"
+
+[display]
+
+window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/universal-automation/plugin.cfg")
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true

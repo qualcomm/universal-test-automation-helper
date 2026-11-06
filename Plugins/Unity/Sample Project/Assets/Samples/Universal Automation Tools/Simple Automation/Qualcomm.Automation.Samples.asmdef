@@ -1,0 +1,20 @@
+{
+    "name": "Qualcomm.Automation.Samples",
+    "rootNamespace": "Qualcomm.Automation.Samples",
+    "references": [
+        "Qualcomm.QTI.Automation",
+        "Unity.InputSystem"
+    ],
+    "includePlatforms": [
+        "Android",
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

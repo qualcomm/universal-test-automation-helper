@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+<manifest package="com.qualcomm.qti.automation"
+          xmlns:tools="http://schemas.android.com/tools"
+          xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+    <provider
+        android:name="androidx.startup.InitializationProvider"
+        android:authorities="${applicationId}.androidx-startup"
+        android:exported="false"
+        tools:node="merge">
+        <!-- This entry makes the initializers discoverable. -->
+        <meta-data  android:name="com.qualcomm.qti.automation.broadcastreceiver.ActionIntentReceiverInitializer"
+            android:value="androidx.startup" />
+        <meta-data  android:name="com.qualcomm.qti.automation.broadcastreceiver.AssertionIntentReceiverInitializer"
+            android:value="androidx.startup" />
+        <meta-data  android:name="com.qualcomm.qti.automation.broadcastreceiver.JsonIntentReceiverInitializer"
+            android:value="androidx.startup" />
+         <meta-data  android:name="com.qualcomm.qti.automation.timelineparamreceiver.TimelineParamInitializer"
+            android:value="androidx.startup" />
+    </provider> 
+    </application>
+</manifest>

@@ -1,0 +1,71 @@
+{
+    "metadata": {
+        "name": "Automation Sample",
+        "description": "Showcases basic automation commands from the Automation sample.",
+        "estimatedTime": "<2min",
+        "formatVersion": 2,
+        "supportedApps": [
+            {
+                "name": "com.qualcomm.qti.automation.sample.unity",
+                "minAppVersion": {
+                    "major": 0,
+                    "minor": 1
+                }
+            },
+            {
+                "name": "com.qualcomm.qti.automation.sample.unreal",
+                "minAppVersion": {
+                    "major": 0,
+                    "minor": 1
+                }
+            },
+            {
+                "name": "com.qualcomm.qti.automation.sample.godot",
+                "minAppVersion": {
+                    "major": 0,
+                    "minor": 1
+                }
+            },
+            {
+                "name": "com.qualcomm.qti.automation.sample.jetpack",
+                "minAppVersion": {
+                    "major": 0,
+                    "minor": 2
+                }
+            }
+        ]
+    },
+    "timeline": [
+        {
+            "name": "Spinning Cube",
+            "description": "Showcases basic automation commands from the Automation sample.",
+            "estimatedTime": "<2min",
+            "sequence": [
+
+                {"play": "CUBE_enableRotation", "label": "Start rotation to verify cube moves", "delay": 2000},
+                {"play": "CUBE_disableRotation", "label": "Stop rotation before asserting it is stopped", "delay": 2000},
+
+                {"assert": "CUBE_ASSERT_isRotating", "label": "Verify cube is stopped after disable", "arguments": "--rotationEnabled false"},
+
+                {"play": "CUBE_enableRotation", "label": "Re-enable rotation before speed ramp"},
+                {"play": "CUBE_setRotationSpeed", "label": "Set slow speed (15 deg/s)", "arguments": "--speed 15 --comment slow", "delay": 1000},
+                {"play": "CUBE_setRotationSpeed", "label": "Increase speed to 30 deg/s", "arguments": "--speed 30", "delay": 1000},
+                {"play": "CUBE_setRotationSpeed", "label": "Increase speed to 45 deg/s", "arguments": "--speed 45", "delay": 1000},
+                {"play": "CUBE_setRotationSpeed", "label": "Increase speed to 60 deg/s", "arguments": "--speed 60", "delay": 1000},
+                {"play": "CUBE_setRotationSpeed", "label": "Increase speed to 75 deg/s", "arguments": "--speed 75", "delay": 1000},
+                {"play": "CUBE_setRotationSpeed", "label": "Set fast speed (90 deg/s)", "arguments": "--speed 90 --comment fast", "delay": 1000},
+
+                {"assert": "CUBE_ASSERT_isRotating", "label": "Verify cube is rotating after speed ramp", "arguments": "--rotationEnabled true"},
+
+                {"play": "CUBE_disableRotation", "label": "Disable rotation to assert stopped state", "delay": 1000},
+                {"assert": "CUBE_ASSERT_isRotating", "label": "Verify cube stopped after second disable", "arguments": "--rotationEnabled false"},
+
+                {"play": "CUBE_setRotationSpeed", "label": "Pre-set max speed before re-enabling", "arguments": "--speed 180 --comment max speed"},
+                {"play": "CUBE_enableRotation", "label": "Enable rotation at max speed", "delay": 1000},
+                {"assert": "CUBE_ASSERT_isRotating", "label": "Verify cube is rotating at max speed", "arguments": "--rotationEnabled true"},
+
+                {"delay": 2000}
+            ]
+        }
+    ]
+}

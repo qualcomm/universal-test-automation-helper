@@ -1,0 +1,172 @@
+{
+    "metadata": {
+        "name": "Spinning Cube",
+        "description": "Interaction with the sample spinning cube.",
+        "formatVersion": 2
+    },
+    "actions": [
+        {
+            "name": "CUBE_enableRotation",
+            "description": "Enables the cube's rotation.",
+            "supportedApps": [
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unity",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unreal",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.godot",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.jetpack",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 2
+                    }
+                }
+            ],
+            "hook": {
+                "controller": "spinning cube",
+                "type": "setRotationEnabled",
+                "arguments": "--rotationEnabled true"
+            }
+        },
+        {
+            "name": "CUBE_disableRotation",
+            "description": "Disables the cube's rotation.",
+            "supportedApps": [
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unity",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unreal",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.godot",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.jetpack",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 2
+                    }
+                }
+            ],
+            "hook": {
+                "controller": "spinning cube",
+                "type": "setRotationEnabled",
+                "arguments": "--rotationEnabled false"
+            }
+        },
+        {
+            "name": "CUBE_setRotationSpeed",
+            "description": "Sets the cube's rotation speed in degrees per second.",
+            "descriptionArgs": "--speed <float>: The rotation speed in degrees per second (required). --comment <string>: An optional comment for the step.",
+            "requiresArguments": true,
+            "acceptsArguments": true,
+            "supportedApps": [
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unity",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unreal",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.godot",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.jetpack",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 2
+                    }
+                }
+            ],
+            "hook": {
+                "controller": "spinning cube",
+                "type": "setRotationSpeed"
+            }
+        }
+    ],
+    "assertions": [
+        {
+            "name": "CUBE_ASSERT_isRotating",
+            "description": "Checks if the cube is currently rotating.",
+            "descriptionArgs": "--rotationEnabled <bool>: 'true' to assert the cube is rotating, 'false' to assert the cube is not rotating.",
+            "descriptionPass": "The cube's rotation matches the specified state.",
+            "acceptsArguments": true,
+            "supportedApps": [
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unity",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.unreal",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.godot",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 1
+                    }
+                },
+                {
+                    "name": "com.qualcomm.qti.automation.sample.jetpack",
+                    "minAppVersion": {
+                        "major": 0,
+                        "minor": 2
+                    }
+                }
+            ],
+            "hook": {
+                "controller": "spinning cube",
+                "type": "isRotating",
+                "arguments": "--rotationEnabled true"
+            }
+        }
+    ]
+}

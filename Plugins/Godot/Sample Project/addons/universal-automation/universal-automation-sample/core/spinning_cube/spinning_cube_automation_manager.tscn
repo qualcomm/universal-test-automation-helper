@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://cum1x143qsxyv"]
+
+[ext_resource type="Script" uid="uid://dnnn5rw7oatln" path="res://addons/universal-automation/universal-automation-sample/core/spinning_cube/spinning_cube_automation_manager.gd" id="1_jm6qg"]
+
+[node name="SpinningCubeAutomationManager" type="Node"]
+script = ExtResource("1_jm6qg")

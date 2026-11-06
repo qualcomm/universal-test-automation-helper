@@ -1,0 +1,24 @@
+{
+  "name": "com.qualcomm.qti.automation",
+  "displayName": "Universal Automation Tools",
+  "description": "Suite of Automation Tools for on-device test execution and reporting.",
+  "version": "0.3.2",
+  "unity": "2022.3",
+  "unityRelease": "16f1",
+  "license": "See NOTICE.txt",
+  "author": {
+    "name": "Qualcomm Technologies, Inc",
+    "email": "",
+    "url": "https://www.qualcomm.com"
+  },
+  "dependencies": {
+    "com.qualcomm.qti.performancemetrics": "0.3.2"
+  },
+  "samples": [
+    {
+      "displayName": "Simple Automation",
+      "description": "A straightforward example on how to work with the Universal Automation Tools package.",
+      "path": "Samples~/Simple Automation"
+    }
+  ]
+}

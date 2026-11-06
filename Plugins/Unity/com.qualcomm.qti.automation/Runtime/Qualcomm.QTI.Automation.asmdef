@@ -1,0 +1,19 @@
+{
+    "name": "Qualcomm.QTI.Automation",
+    "rootNamespace": "Qualcomm.QTI.Automation",
+    "references": [
+        "Qualcomm.QTI.PerformanceMetrics"
+    ],
+    "includePlatforms": [
+        "Android",
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

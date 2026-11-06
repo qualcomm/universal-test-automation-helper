@@ -1,0 +1,40 @@
+{
+    "formatVersion": 2,
+    "supportedApps": [
+        {
+            "name": "com.qualcomm.qti.automation.sample.unity",
+            "minAppVersion": {
+                "major": 0,
+                "minor": 1
+            }
+        },
+        {
+            "name": "com.qualcomm.qti.automation.sample.unreal",
+            "minAppVersion": {
+                "major": 0,
+                "minor": 1
+            }
+        },
+        {
+            "name": "com.qualcomm.qti.automation.sample.godot",
+            "minAppVersion": {
+                "major": 0,
+                "minor": 1
+            }
+        },
+        {
+            "name": "com.qualcomm.qti.automation.sample.jetpack",
+            "minAppVersion": {
+                "major": 0,
+                "minor": 2
+            }
+        }
+    ],
+    "dictionaries": [
+        {
+            "name": "Spinning Cube",
+            "description": "Interaction with the sample spinning cube.",
+            "filename": "TestDictionary_SpinningCube.json"
+        }
+    ]
+}

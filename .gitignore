@@ -1,0 +1,32 @@
+.idea/
+.vscode/
+.gradle/
+build/
+*.clinerules
+
+
+*.dll
+*.lib
+*.a
+*.so
+*.aar
+**/__pycache__
+
+# Keystores must never be committed; each platform relies on the local
+# Android Studio/SDK auto-generated debug keystore for debug signing.
+*.jks
+*.keystore
+
+# devcontainer environment file
+.devcontainer/.env
+
+# Build output directories
+Plugins/**/output/
+Libraries/**/output/
+Sample Test Resources/Output/
+
+# Per-plugin local/generated state
+Plugins/**/local/
+
+# Local properties plugins
+Plugins/**/local.properties

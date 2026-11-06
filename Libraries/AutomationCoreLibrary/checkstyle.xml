@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+SPDX-License-Identifier: BSD-3-Clause-Clear
+-->
+
+<!--
+ Checkstyle configuration for the Java sources of AutomationCoreLibrary
+ (com.qualcomm.qti.automation.*). Based on Google's checkstyle configuration,
+ adjusted for the project-specific deviations documented in
+ docs/code-guidelines/java.md:
+   - UpperCamelCase is permitted for `native` method declarations that bridge
+     to C++ (e.g. EnqueuePriorityAction), scoped via the MethodName suppression
+     below. All other methods must use lowerCamelCase.
+
+ Usage:
+   java -jar checkstyle.jar -c checkstyle.xml <source files...>
+-->
+<!DOCTYPE module PUBLIC
+    "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+
+<module name="Checker">
+    <property name="charset" value="UTF-8"/>
+    <property name="severity" value="warning"/>
+    <property name="fileExtensions" value="java"/>
+
+    <!-- Excludes all 'module-info.java' files -->
+    <module name="BeforeExecutionExclusionFileFilter">
+        <property name="fileNamePattern" value="module\-info\.java$"/>
+    </module>
+
+    <module name="TreeWalker">
+
+        <!-- ============ Naming ============ -->
+
+        <module name="PackageName">
+            <property name="format" value="^[a-z]+(\.[a-z][a-z0-9]*)*$"/>
+        </module>
+
+        <module name="TypeName">
+            <message key="name.invalidPattern"
+                     value="Class/interface/enum name ''{0}'' must be UpperCamelCase (docs/code-guidelines/java.md)."/>
+        </module>
+
+        <!-- Regular methods: lowerCamelCase. Native JNI bridge methods (EnqueuePriorityAction, etc.)
+             are intentionally allowed to use UpperCamelCase per docs/code-guidelines/java.md;
+             this is not separately enforced by Checkstyle since MethodName cannot distinguish
+             `native` modifiers — review native method naming manually during code review. -->
+        <module name="MethodName">
+            <property name="format" value="^[a-z][a-zA-Z0-9]*$|^[A-Z][a-zA-Z0-9]*$"/>
+            <message key="name.invalidPattern"
+                     value="Method name ''{0}'' should be lowerCamelCase, unless it is a `native` JNI bridge method (docs/code-guidelines/java.md)."/>
+        </module>
+
+        <module name="ConstantName">
+            <property name="format" value="^(TAG|IntentKey|[A-Z][A-Z0-9]*(_[A-Z0-9]+)*)$"/>
+        </module>
+
+        <module name="LocalVariableName"/>
+        <module name="LocalFinalVariableName"/>
+        <module name="MemberName"/>
+        <module name="ParameterName"/>
+        <module name="StaticVariableName"/>
+
+        <!-- ============ Imports ============ -->
+
+        <module name="AvoidStarImport"/>
+        <module name="RedundantImport"/>
+        <module name="UnusedImports"/>
+        <module name="ImportOrder">
+            <property name="groups" value="android,androidx,com,org,java,javax"/>
+            <property name="ordered" value="true"/>
+            <property name="separated" value="true"/>
+            <property name="option" value="bottom"/>
+        </module>
+
+        <!-- ============ Whitespace / Formatting ============ -->
+
+        <module name="Indentation">
+            <property name="basicOffset" value="4"/>
+            <property name="braceAdjustment" value="0"/>
+            <property name="caseIndent" value="4"/>
+            <property name="throwsIndent" value="4"/>
+            <property name="arrayInitIndent" value="4"/>
+            <property name="lineWrappingIndentation" value="4"/>
+        </module>
+
+        <module name="WhitespaceAround"/>
+        <module name="WhitespaceAfter"/>
+        <module name="NoWhitespaceBefore"/>
+        <module name="OneStatementPerLine"/>
+
+        <!-- ============ Braces (K&R style, matching docs/code-guidelines/java.md) ============ -->
+
+        <module name="NeedBraces"/>
+        <module name="LeftCurly">
+            <property name="option" value="eol"/>
+        </module>
+        <module name="RightCurly">
+            <property name="option" value="same"/>
+        </module>
+
+        <!-- ============ Best Practices ============ -->
+
+        <module name="EmptyCatchBlock">
+            <property name="exceptionVariableName" value="expected|ignore"/>
+        </module>
+        <module name="EmptyBlock">
+            <property name="option" value="text"/>
+        </module>
+        <module name="MissingOverride"/>
+        <module name="EqualsHashCode"/>
+        <module name="SimplifyBooleanExpression"/>
+        <module name="SimplifyBooleanReturn"/>
+
+        <!-- ============ Javadoc ============ -->
+
+        <module name="JavadocMethod">
+            <property name="accessModifiers" value="public"/>
+        </module>
+        <module name="JavadocType">
+            <property name="scope" value="public"/>
+        </module>
+
+    </module>
+</module>

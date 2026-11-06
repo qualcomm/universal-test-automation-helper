@@ -1,0 +1,3 @@
+Runtime/Core/Libraries/AutomationBroadcastReceiver*
+Runtime/Core/Libraries/AutomationCoreLibrary*
+!Runtime/Core/Libraries/*.meta

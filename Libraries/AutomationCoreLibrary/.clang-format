@@ -1,0 +1,74 @@
+#
+# Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. 
+# SPDX-License-Identifier: BSD-3-Clause-Clear
+#
+# clang-format configuration for AutomationCoreLibrary.
+# Reflects docs/code-guidelines/cpp.md:
+#   - 4-space indentation, no tabs
+#   - Allman brace style, braces always required
+#   - Pointers/references bind to the type
+#
+# Usage:
+#   clang-format -i --style=file:.clang-format <files...>
+#
+BasedOnStyle: LLVM
+
+Language: Cpp
+Standard: c++17
+
+# --- Indentation ---
+IndentWidth: 4
+TabWidth: 4
+UseTab: Never
+ContinuationIndentWidth: 4
+AccessModifierOffset: -4
+NamespaceIndentation: All
+IndentCaseLabels: true
+IndentPPDirectives: None
+
+# --- Braces (Allman style; always inserted; short if/blocks may collapse to one line) ---
+BreakBeforeBraces: Allman
+InsertBraces: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortFunctionsOnASingleLine: None
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: false
+AllowShortCaseLabelsOnASingleLine: false
+
+# --- Column width: no limit enforced ---
+ColumnLimit: 0
+
+# --- Templates: keep `template<...>` on its own line above the declaration ---
+AlwaysBreakTemplateDeclarations: Yes
+
+# --- Pointers & references bind to the type, not the variable ---
+PointerAlignment: Left
+ReferenceAlignment: Left
+DerivePointerAlignment: false
+
+# --- Spacing ---
+SpaceBeforeParens: ControlStatements
+SpaceInEmptyParentheses: false
+SpacesInAngles: false
+SpacesInParentheses: false
+SpacesInSquareBrackets: false
+SpaceAfterCStyleCast: false
+SpaceBeforeAssignmentOperators: true
+
+# --- Includes: alphabetically sort within each existing blank-line-separated
+#     group, without merging/reordering the groups themselves ---
+SortIncludes: CaseInsensitive
+IncludeBlocks: Preserve
+
+# --- Constructor initializer lists: one member per line, leading comma (matches existing code) ---
+BreakConstructorInitializers: BeforeComma
+ConstructorInitializerIndentWidth: 4
+
+# --- Brace-initialized lists (e.g. designated initializers): one member per line, not packed ---
+Cpp11BracedListStyle: false
+
+# --- Misc ---
+KeepEmptyLinesAtTheStartOfBlocks: false
+MaxEmptyLinesToKeep: 1
+FixNamespaceComments: false
+ReflowComments: false

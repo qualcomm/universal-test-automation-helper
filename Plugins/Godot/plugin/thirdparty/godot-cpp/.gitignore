@@ -1,0 +1,6 @@
+remote/
+src/
+bin/
+gen/
+.cxx/
+*.pdb

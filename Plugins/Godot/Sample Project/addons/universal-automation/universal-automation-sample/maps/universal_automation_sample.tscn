@@ -1,0 +1,29 @@
+[gd_scene load_steps=6 format=3 uid="uid://b0eed8sydvai7"]
+
+[ext_resource type="PackedScene" uid="uid://cum1x143qsxyv" path="res://addons/universal-automation/universal-automation-sample/core/spinning_cube/spinning_cube_automation_manager.tscn" id="2_5yw2c"]
+[ext_resource type="PackedScene" uid="uid://dbx5qwr34oufq" path="res://addons/universal-automation/universal-automation-sample/core/spinning_cube/spinning_cube.tscn" id="2_f64pm"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7dm0k"]
+
+[sub_resource type="Sky" id="Sky_ig7tw"]
+sky_material = SubResource("ProceduralSkyMaterial_7dm0k")
+
+[sub_resource type="Environment" id="Environment_0xm2m"]
+background_mode = 2
+sky = SubResource("Sky_ig7tw")
+
+[node name="Main" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, 0.383022, -0.321394, 0, 0.642788, 0.766044, 0.5, -0.663414, 0.55667, 0, 2.35416, 2.08789)
+
+[node name="SpinningCube" parent="." instance=ExtResource("2_f64pm")]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 10)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_0xm2m")
+
+[node name="SpinningCubeAutomationManager" parent="." node_paths=PackedStringArray("spinning_cube_ref") instance=ExtResource("2_5yw2c")]
+spinning_cube_ref = NodePath("../SpinningCube")
